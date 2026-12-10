@@ -1,4 +1,4 @@
-# 一份星河里的生日祝福
+# Kevin's Birthday Galaxy
 
 一个原创实现的响应式生日祝福静态网站，设计灵感来自 GitHub 上 yanami-sec 的 Birthday Galaxy。页面结构、文案、样式与交互代码均为本项目重新编写，并非原仓库的复制。
 
