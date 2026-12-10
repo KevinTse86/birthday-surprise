@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10122d">
+  <meta name="description" content="一份藏在星河里的生日惊喜。">
+  <title>一份星河里的生日祝福</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <main>
+    <section class="welcome-screen" id="welcomeScreen">
+      <div class="welcome-card glass">
+        <div class="tiny-orbit" aria-hidden="true"><span>✦</span><i>♡</i><b>✧</b></div>
+        <p class="eyebrow">A LITTLE UNIVERSE, JUST FOR YOU</p>
+        <h1>有一份<span>星光</span>，<br>想送给特别的你。</h1>
+        <p class="welcome-copy">今天的宇宙，偷偷为你准备了一场小小的庆祝。</p>
+        <form id="welcomeForm" class="welcome-form">
+          <label for="recipientName">今天，想被怎么称呼？</label>
+          <input id="recipientName" maxlength="16" placeholder="输入名字，例如：小满" autocomplete="off" required>
+          <label for="birthdayDate">你的生日 <span>（选填）</span></label>
+          <input id="birthdayDate" type="date">
+          <button class="primary-button" type="submit">打开只属于我的惊喜 <span>↗</span></button>
+        </form>
+        <p class="privacy-note">♡ 信息只在当前浏览器中使用，不会上传。</p>
+      </div>
+      <div class="welcome-footer">SCROLL LESS · FEEL MORE <span>✧</span></div>
+    </section>
+
+    <section class="experience hidden" id="experience">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="回到顶部"><span class="brand-mark">✦</span> LITTLE WISH</a>
+        <div class="topbar-right">
+          <span class="step-label" id="stepLabel">01 / 04 · 一份心意</span>
+          <button class="sound-button" id="soundButton" type="button" title="开启或关闭音乐">♫ <span>音乐</span></button>
+        </div>
+      </header>
+
+      <section class="intro-section" id="top">
+        <div class="intro-copy">
+          <p class="eyebrow">TODAY IS ALL ABOUT YOU</p>
+          <h2><span id="heroName">小寿星</span>，<br>生日快乐 <em>♡</em></h2>
+          <p class="intro-subtitle">愿你所愿，皆能如愿。<br>愿新一岁的每一天，都有值得期待的光。</p>
+          <button class="text-button" id="startJourney" type="button">收下第一份祝福 <span>↓</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="halo halo-a"></div><div class="halo halo-b"></div>
+          <div class="hero-moon">☾</div>
+          <div class="hero-spark spark-a">✧</div><div class="hero-spark spark-b">✦</div><div class="hero-spark spark-c">✧</div>
+          <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+          <div class="hero-caption">A WISH<br>FOR YOU</div>
+        </div>
+      </section>
+
+      <section class="step-section" id="heartSection">
+        <div class="section-heading">
+          <p class="eyebrow">01 · LITTLE NOTES</p>
+          <h3>把喜欢，拼成一颗心。</h3>
+          <p>点开每一张小卡片，收下一句藏起来的祝福。</p>
+        </div>
+        <div class="heart-layout">
+          <div class="heart-grid" id="heartGrid" aria-label="可点击的祝福卡片"></div>
+          <aside class="note-panel glass" aria-live="polite">
+            <span class="note-icon">♡</span>
+            <p class="note-kicker">A NOTE FOR YOU</p>
+            <h4 id="noteTitle">这里有 36 份小小的心意</h4>
+            <p id="noteText">随便点开一张卡片吧。每一句话，都是认真准备的祝福。</p>
+            <div class="note-progress"><span id="openedCount">0</span><span> / 36 已读</span></div>
+            <button class="outline-button" id="toCake" type="button">继续，去制作蛋糕 <span>→</span></button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="step-section cake-section" id="cakeSection">
+        <div class="section-heading">
+          <p class="eyebrow">02 · YOUR LITTLE GALAXY</p>
+          <h3>亲手做一颗甜甜的星球。</h3>
+          <p>挑选喜欢的颜色和装饰，让这份蛋糕只属于今天的你。</p>
+        </div>
+        <div class="cake-workshop glass">
+          <div class="cake-stage">
+            <div class="stage-stars" aria-hidden="true">✦　·　✧　　·　✦　　♡　·</div>
+            <div class="cake-glow"></div>
+            <div class="cake" id="cake">
+              <div class="candles" id="candles"><span class="candle"><i></i></span><span class="candle"><i></i></span><span class="candle"><i></i></span></div>
+              <div class="cake-tier tier-top"><span class="icing"></span><span class="sprinkles">✦ · ♡ · ✧</span></div>
+              <div class="cake-tier tier-middle"><span class="icing"></span><span class="sprinkles">· ✧ · ✦ ·</span></div>
+              <div class="cake-tier tier-bottom"><span class="icing"></span><span class="sprinkles">♡ · ✦ · ♡</span></div>
+              <div class="cake-plate"></div>
+              <div class="cake-nameplate" id="cakeNameplate">愿你岁岁欢喜</div>
+            </div>
+            <p class="cake-stage-caption">MADE WITH A LITTLE LOVE <span>✧</span></p>
+          </div>
+          <div class="cake-controls">
+            <div class="control-header"><span>CAKE STUDIO</span><span class="live-dot">● LIVE</span></div>
+            <label>蛋糕层数</label>
+            <div class="choice-row" id="tierChoices">
+              <button type="button" class="choice" data-tier="1">一层</button>
+              <button type="button" class="choice" data-tier="2">两层</button>
+              <button type="button" class="choice active" data-tier="3">三层</button>
+            </div>
+            <label>蛋糕的颜色</label>
+            <div class="swatches" id="colorChoices">
+              <button type="button" class="swatch active" data-color="rose" aria-label="玫瑰粉" title="玫瑰粉"></button>
+              <button type="button" class="swatch" data-color="lavender" aria-label="星雾紫" title="星雾紫"></button>
+              <button type="button" class="swatch" data-color="blue" aria-label="银河蓝" title="银河蓝"></button>
+              <button type="button" class="swatch" data-color="mint" aria-label="薄荷绿" title="薄荷绿"></button>
+              <button type="button" class="swatch" data-color="cream" aria-label="奶油白" title="奶油白"></button>
+              <button type="button" class="swatch" data-color="gold" aria-label="香槟金" title="香槟金"></button>
+            </div>
+            <label>加一点喜欢的装饰</label>
+            <div class="choice-row decor-row" id="decorChoices">
+              <button type="button" class="choice active" data-decor="stars">✦ 星星</button>
+              <button type="button" class="choice" data-decor="hearts">♡ 爱心</button>
+              <button type="button" class="choice" data-decor="flowers">✿ 花朵</button>
+            </div>
+            <label for="cakeMessage">写一句蛋糕上的话 <span>（最多 18 字）</span></label>
+            <input id="cakeMessage" maxlength="18" value="愿你岁岁欢喜">
+            <div class="control-actions">
+              <button class="outline-button" id="randomCake" type="button">✧ 随机搭配</button>
+              <button class="primary-button" id="confirmCake" type="button">就选它了 <span>→</span></button>
+            </div>
+            <p class="control-footnote">你的搭配只保存在这台设备上。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="step-section passions-section" id="passionsSection">
+        <div class="section-heading">
+          <p class="eyebrow">A FEW OF YOUR FAVOURITE THINGS</p>
+          <h3>把喜欢的事，也收藏进星河。</h3>
+          <p>生活里那些让你眼睛发亮的小事，值得被认真记住。</p>
+        </div>
+        <div class="passion-grid">
+          <button class="passion-card hotpot-card" type="button" data-passion="hotpot" aria-expanded="false">
+            <span class="passion-kicker">01 · GOOD FOOD, GOOD MOOD</span>
+            <span class="passion-visual hotpot-visual" aria-hidden="true">
+              <span class="steam steam-one"></span><span class="steam steam-two"></span><span class="steam steam-three"></span>
+              <span class="hotpot-bowl">🍲</span><span class="hotpot-spark">✦</span>
+            </span>
+            <span class="passion-title">火锅快乐星球</span>
+            <span class="passion-copy">热气腾腾的锅底，喜欢的食材，和可以慢慢聊天的人。</span>
+            <span class="passion-detail">愿每一次火锅局都不赶时间，毛肚脆脆、快乐满满，想吃的永远都能涮到！</span>
+            <span class="passion-action">点亮这份热爱 <b>＋</b></span>
+          </button>
+          <button class="passion-card music-card" type="button" data-passion="music" aria-expanded="false">
+            <span class="passion-kicker">02 · MUSIC IN THE STARS</span>
+            <span class="passion-visual music-visual" aria-hidden="true">
+              <span class="light-beam beam-one"></span><span class="light-beam beam-two"></span>
+              <span class="music-disc">♫</span><span class="music-mic">🎤</span><span class="music-star">✧</span>
+            </span>
+            <span class="passion-title">JJLIN 的音乐宇宙</span>
+            <span class="passion-copy">让喜欢的旋律陪伴日常，也陪你奔赴下一场现场。</span>
+            <span class="passion-detail">愿耳机里总有喜欢的声音，现场的灯光永远为热爱亮起。下一次演唱会，也要尽情合唱！</span>
+            <span class="passion-action">点亮这份热爱 <b>＋</b></span>
+          </button>
+          <button class="passion-card swim-card" type="button" data-passion="swim" aria-expanded="false">
+            <span class="passion-kicker">03 · BLUE & FREE</span>
+            <span class="passion-visual swim-visual" aria-hidden="true">
+              <span class="pool-sun"></span><span class="pool-ring ring-one"></span><span class="pool-ring ring-two"></span>
+              <span class="swim-icon">🏊‍♀️</span><span class="pool-glint">✦</span>
+            </span>
+            <span class="passion-title">游泳的自由时刻</span>
+            <span class="passion-copy">跃入清凉的蓝色世界，把烦恼暂时留在岸上。</span>
+            <span class="passion-detail">愿每一次划水都轻松自在，每一次上岸都神清气爽。保持热爱，也记得享受水里的自由。</span>
+            <span class="passion-action">点亮这份热爱 <b>＋</b></span>
+          </button>
+        </div>
+        <p class="passion-footnote">♡ 这些小小的热爱，都是你独一无二的闪光点。</p>
+        <div class="passion-next"><button class="primary-button" id="toWish" type="button">带着喜欢，去许一个愿望 <span>→</span></button></div>
+      </section>
+
+      <section class="step-section wish-section" id="wishSection">
+        <div class="section-heading">
+          <p class="eyebrow">04 · MAKE A WISH</p>
+          <h3>闭上眼睛，许一个愿望。</h3>
+          <p>按住下面的按钮，让烛光替你把心愿送到星河里。</p>
+        </div>
+        <div class="wish-card glass">
+          <div class="wish-cake-mini" aria-hidden="true">🎂</div>
+          <p class="wish-instruction" id="wishInstruction">准备好了吗？深呼吸，然后长按许愿。</p>
+          <button class="wish-button" id="wishButton" type="button"><span class="wish-ring"></span><span class="wish-button-text">长按许愿</span><span class="wish-heart">♡</span></button>
+          <p class="wish-hint">PRESS AND HOLD · MAKE IT COME TRUE</p>
+          <div class="wish-result hidden" id="wishResult">
+            <p class="eyebrow">A LITTLE WISH HAS BEEN SENT</p>
+            <h4>愿望已寄出。<span>✦</span></h4>
+            <p>愿你勇敢、自由、被爱，也永远有重新出发的勇气。</p>
+            <button class="primary-button" id="openLetter" type="button">收下最后一份礼物 <span>✉</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="letter-section hidden" id="letterSection">
+        <div class="letter-card">
+          <div class="letter-stamp">FOR YOU<br>♡</div>
+          <p class="eyebrow">A LITTLE LETTER, JUST FOR YOU</p>
+          <h3>亲爱的 <span id="letterName">小寿星</span>：</h3>
+          <div class="letter-body" id="letterBody">
+            <p>生日快乐！</p>
+            <p>新的一岁，希望你依然有发现快乐的眼睛，也有拥抱生活的勇气。愿每一顿火锅都热气腾腾，每一首 JJLIN 的歌都恰好唱进心里，每一次跃入泳池都自在又轻松。</p>
+            <p>愿你遇见的人都真诚，走过的路都有风景，努力的事情都有回响。愿喜欢的旋律、热爱的生活和真心的朋友一直陪着你，让平凡的日子也闪闪发光。</p>
+            <p>今天，以及往后的每一天，都要好好爱自己。</p>
+          </div>
+          <div class="letter-sign">把所有美好都送给你，<br><span>♡ 一个认真祝福你的人</span></div>
+          <div class="letter-bottom"><span>MADE OF STARDUST & WISHES</span><span>✦ 2026</span></div>
+        </div>
+        <button class="text-button replay-button" id="replayButton" type="button">再看一次这份祝福 ↻</button>
+      </section>
+
+      <footer class="site-footer"><span>♡ MADE WITH LOVE</span><span>愿每一岁，都有花开。</span><span>✧</span></footer>
+    </section>
+  </main>
+
+  <audio id="birthdayAudio" loop></audio>
+  <input id="audioPicker" type="file" accept="audio/*" hidden>
+  <script src="app.js"></script>
+</body>
+</html>
