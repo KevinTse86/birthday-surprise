@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10122d">
-  <meta name="description" content="一份藏在星河里的生日惊喜。">
-  <title>一份星河里的生日祝福</title>
+  <meta name="description" content="陈金茹专属的星河生日惊喜。">
+  <title>陈金茹的星河生日惊喜</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,16 +18,17 @@
       <div class="welcome-card glass">
         <div class="tiny-orbit" aria-hidden="true"><span>✦</span><i>♡</i><b>✧</b></div>
         <p class="eyebrow">A LITTLE UNIVERSE, JUST FOR YOU</p>
-        <h1>有一份<span>星光</span>，<br>想送给特别的你。</h1>
-        <p class="welcome-copy">今天的宇宙，偷偷为你准备了一场小小的庆祝。</p>
+        <h1>欢迎来到<span>陈金茹</span><br>的专属星球。</h1>
+        <p class="welcome-copy">这片星河只为你点亮。输入专属名字，开启今天的生日惊喜。</p>
         <form id="welcomeForm" class="welcome-form">
-          <label for="recipientName">今天，想被怎么称呼？</label>
-          <input id="recipientName" maxlength="16" placeholder="输入名字，例如：小满" autocomplete="off" required>
+          <label for="recipientName">专属名字</label>
+          <input id="recipientName" maxlength="16" placeholder="请输入：陈金茹" autocomplete="off" required aria-describedby="welcomeError">
+          <p class="welcome-error" id="welcomeError" role="alert" aria-live="polite"></p>
           <label for="birthdayDate">你的生日 <span>（选填）</span></label>
           <input id="birthdayDate" type="date">
           <button class="primary-button" type="submit">打开只属于我的惊喜 <span>↗</span></button>
         </form>
-        <p class="privacy-note">♡ 信息只在当前浏览器中使用，不会上传。</p>
+        <p class="privacy-note">♡ 这份星河生日礼物，专门为陈金茹准备。</p>
       </div>
       <div class="welcome-footer">SCROLL LESS · FEEL MORE <span>✧</span></div>
     </section>
@@ -86,6 +87,7 @@
           <div class="cake-stage">
             <div class="stage-stars" aria-hidden="true">✦　·　✧　　·　✦　　♡　·</div>
             <div class="cake-glow"></div>
+            <div class="cake-3d" id="cake3d" aria-label="可拖动旋转的三维生日蛋糕"></div>
             <div class="cake" id="cake">
               <div class="candles" id="candles"><span class="candle"><i></i></span><span class="candle"><i></i></span><span class="candle"><i></i></span></div>
               <div class="cake-tier tier-top"><span class="icing"></span><span class="sprinkles">✦ · ♡ · ✧</span></div>
@@ -94,7 +96,7 @@
               <div class="cake-plate"></div>
               <div class="cake-nameplate" id="cakeNameplate">愿你岁岁欢喜</div>
             </div>
-            <p class="cake-stage-caption">MADE WITH A LITTLE LOVE <span>✧</span></p>
+            <p class="cake-stage-caption">3D GALAXY CAKE · 拖动旋转 <span>✧</span></p>
           </div>
           <div class="cake-controls">
             <div class="control-header"><span>CAKE STUDIO</span><span class="live-dot">● LIVE</span></div>
@@ -212,12 +214,13 @@
         <button class="text-button replay-button" id="replayButton" type="button">再看一次这份祝福 ↻</button>
       </section>
 
-      <footer class="site-footer"><span>♡ MADE WITH LOVE</span><span>愿每一岁，都有花开。</span><span>✧</span></footer>
+      <footer class="site-footer"><span>♡ MADE WITH LOVE</span><span>愿每一岁，都有花开。</span><span><a href="https://github.com/yanami-sec/birthday-galaxy" target="_blank" rel="noopener noreferrer">3D 蛋糕设计灵感参考 Birthday Galaxy</a></span></footer>
     </section>
   </main>
 
   <audio id="birthdayAudio" loop></audio>
   <input id="audioPicker" type="file" accept="audio/*" hidden>
-  <script src="app.js"></script>
+  <script src="./vendor/three.min.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

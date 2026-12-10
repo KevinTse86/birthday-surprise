@@ -106,3 +106,25 @@ button{touch-action:manipulation}
 @media(max-width:360px){.experience{padding:0 10px}.brand{font-size:8px}.step-label{font-size:6px}.sound-button span{display:none}.intro-copy h2{font-size:40px}.hero-art{transform:scale(.6);margin-top:-12px}.heart-grid{gap:3px}.heart-tile{font-size:9px}.cake{transform:scale(.68)}.cake-stage{min-height:300px}.passion-visual{height:128px}}
 @media(hover:none){.passion-card:hover{transform:none}.heart-tile:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.hotpot-bowl,.steam,.hotpot-spark,.light-beam,.music-disc,.swim-icon,.pool-ring,.pool-glint{animation:none!important}}
+
+/* Chen Jinru-only welcome gate and Yanami-inspired procedural 3D cake stage. */
+.welcome-card h1 span{color:#f5b5d1;text-shadow:0 0 28px rgba(245,181,209,.24)}
+.welcome-error{min-height:20px;margin:-5px 0 2px;color:#ffb7cf;font-size:11px;line-height:1.6;text-align:left}
+.welcome-form input.invalid{border-color:rgba(255,139,177,.9);box-shadow:0 0 0 3px rgba(255,139,177,.12);animation:gateShake .28s ease}
+@keyframes gateShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.cake-stage{isolation:isolate}
+.cake-3d{display:none;position:absolute;inset:0;z-index:2;width:100%;height:100%;min-height:330px;overflow:hidden;cursor:grab;touch-action:none}
+.cake-3d:active{cursor:grabbing}
+.cake-3d-canvas{display:block;width:100%;height:100%;outline:none}
+.cake-stage.has-3d .cake-3d{display:block}
+.cake-stage.has-3d #cake{display:none}
+.cake-stage.has-3d .cake-glow{z-index:1;pointer-events:none}
+.cake-stage.has-3d .stage-stars{z-index:3;pointer-events:none}
+.cake-stage.has-3d .cake-stage-caption{z-index:4;bottom:25px;pointer-events:none}
+.cake-stage.cake-fallback .cake-3d{display:none}
+.cake-stage.cake-fallback #cake{display:flex}
+.cake-stage-caption{pointer-events:none}
+.site-footer a{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(214,190,228,.35)}
+.site-footer a:hover{color:#f2c5dc}
+@media(max-width:600px){.cake-3d{min-height:330px}.cake-stage.has-3d .cake-stage-caption{bottom:17px;font-size:7px}}
+@media(prefers-reduced-motion:reduce){.welcome-form input.invalid{animation:none}}

@@ -18,7 +18,9 @@
     '   xx    ',
     '    x    '
   ];
-  let recipient = '小寿星';
+  const expectedRecipient = '陈金茹';
+  let recipient = expectedRecipient;
+  let cakeScene = null;
   let opened = new Set();
   let currentStep = 1;
   let wishTimer = null;
@@ -55,11 +57,25 @@
   resizeStars(); requestAnimationFrame(drawStars);
   addEventListener('resize', resizeStars);
 
+  const recipientInput = $('#recipientName');
+  const welcomeError = $('#welcomeError');
+  recipientInput.addEventListener('input', () => {
+    welcomeError.textContent = '';
+    recipientInput.classList.remove('invalid');
+  });
   $('#welcomeForm').addEventListener('submit', (event) => {
     event.preventDefault();
-    recipient = $('#recipientName').value.trim() || '小寿星';
+    const enteredName = recipientInput.value.trim();
+    if (enteredName !== expectedRecipient) {
+      welcomeError.textContent = '这里是陈金茹的专属星球哦，请输入正确的名字。';
+      recipientInput.classList.add('invalid');
+      recipientInput.focus();
+      return;
+    }
+    recipient = expectedRecipient;
     $('#heroName').textContent = recipient;
     $('#letterName').textContent = recipient;
+    document.title = `${recipient}的星河生日惊喜`;
     $('#welcomeScreen').classList.add('hidden');
     $('#experience').classList.remove('hidden');
     window.scrollTo({top: 0, behavior: 'smooth'});
@@ -136,6 +152,25 @@
   let selectedColor = 'rose';
   let selectedTier = 3;
   let selectedDecor = 'stars';
+  function getCakeConfig() {
+    return {
+      color: selectedColor,
+      tiers: selectedTier,
+      decor: selectedDecor,
+      message: $('#cakeMessage').value.trim() || '陈金茹，生日快乐'
+    };
+  }
+  async function load3DCake() {
+    try {
+      const { createBirthdayCake } = await import('./cake3d.js?v=3');
+      cakeScene = await createBirthdayCake($('#cake3d'));
+      $('.cake-stage').classList.add('has-3d');
+      cakeScene.update(getCakeConfig());
+    } catch (error) {
+      console.warn('3D 蛋糕加载失败，已切换到兼容样式。', error);
+      $('.cake-stage').classList.add('cake-fallback');
+    }
+  }
   function updateCake() {
     const cake = $('#cake');
     const colors = palette[selectedColor];
@@ -155,6 +190,7 @@
     const deco = selectedDecor === 'hearts' ? '♡ · ♡ · ♡' : selectedDecor === 'flowers' ? '✿ · ✿ · ✿' : '✦ · ✧ · ✦';
     $$('.sprinkles').forEach(el => el.textContent = deco);
     $('#cakeNameplate').textContent = $('#cakeMessage').value.trim() || '生日快乐';
+    cakeScene?.update(getCakeConfig());
   }
   $$('#tierChoices .choice').forEach(button => button.addEventListener('click', () => {
     selectedTier = Number(button.dataset.tier);
@@ -180,6 +216,7 @@
     updateCake();
   });
   updateCake();
+  load3DCake();
 
   // Hold-to-wish interaction: release early cancels; a full 1.8 seconds completes the wish.
   const wishButton = $('#wishButton');
@@ -198,6 +235,7 @@
     wishTimer = null; wishButton.classList.remove('holding'); wishButton.classList.add('hidden');
     $('#wishInstruction').textContent = '这一刻，所有星光都为你停留。';
     $('#cake').classList.add('blown');
+    cakeScene?.blowOut();
     $('#wishResult').classList.remove('hidden');
     confetti();
   }
@@ -215,6 +253,7 @@
     $('#wishResult').classList.add('hidden');
     wishButton.classList.remove('hidden');
     $('#cake').classList.remove('blown');
+    cakeScene?.relight();
     $('#wishInstruction').textContent = '准备好了吗？深呼吸，然后长按许愿。';
     goToStep(1);
   });
